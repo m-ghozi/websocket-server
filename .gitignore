@@ -1,0 +1,53 @@
+# === Node.js ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# === Environment files ===
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# === Logs ===
+logs
+*.log
+logs/*
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# === OS specific ===
+.DS_Store
+Thumbs.db
+
+# === IDE / Editor ===
+.vscode/
+.idea/
+*.swp
+
+# === Build / Temp ===
+dist/
+build/
+tmp/
+temp/
+.cache/
+coverage/
+
+# === Optional: Database dumps ===
+*.sql
+*.dump
+*.bak
+
+# === Optional: Runtime data ===
+*.pid
+*.seed
+*.pid.lock
+
+# === Optional: Backup files ===
+*.tar.gz
+*.zip
