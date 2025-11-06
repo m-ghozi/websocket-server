@@ -20,7 +20,7 @@ const db = mysql.createPool({
 
 // === RabbitMQ Consumer ===
 async function startConsumer() {
-  const conn = await amqp.connect("amqp://admin:adminpass@rabbitmq:5672");
+  const conn = await amqp.connect("amqp://guest:guest@localhost:5672");
   const channel = await conn.createChannel();
 
   await channel.assertExchange("events", "direct", { durable: true });
