@@ -4,6 +4,8 @@ const { Server } = require("socket.io");
 const amqp = require("amqplib");
 const mysql = require("mysql2/promise");
 
+require("dotenv").config();
+
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -20,7 +22,7 @@ const db = mysql.createPool({
 
 // === RabbitMQ Consumer ===
 async function startConsumer() {
-  const conn = await amqp.connect("amqp://guest:guest@localhost:5672");
+  const conn = await amqp.connect(process.env.AMQP_URL);
   const channel = await conn.createChannel();
 
   await channel.assertExchange("events", "direct", { durable: true });
